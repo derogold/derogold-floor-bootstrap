@@ -27,7 +27,7 @@ def fetch_one(args):
     out=dest/section/name; out.parent.mkdir(parents=True,exist_ok=True)
     if out.exists() and out.stat().st_size==size and sha256(out)==want: return (name,"ok")
     if out.exists() and out.stat().st_size>size: out.unlink()
-    mirrors=("bootstrap","github") if mirror=="auto" else (mirror,)
+    mirrors=("github","bootstrap") if mirror=="auto" else (mirror,)
     failures=[]
     for selected in mirrors:
         url=url_for(selected,section,name)
