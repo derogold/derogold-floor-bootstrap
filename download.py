@@ -27,17 +27,24 @@ def fetch_one(args):
     out=dest/section/name; out.parent.mkdir(parents=True,exist_ok=True)
     if out.exists() and out.stat().st_size==size and sha256(out)==want: return (name,"ok")
     if out.exists() and out.stat().st_size>size: out.unlink()
-    url=url_for(mirror,section,name)
-    for attempt in range(2):
-        subprocess.run(["curl","--fail","--location","--retry","5","--retry-all-errors","--continue-at","-","--output",str(out),url],check=True)
-        if out.stat().st_size==size and sha256(out)==want: return (name,"downloaded")
-        out.unlink(missing_ok=True)
-    raise RuntimeError(f"checksum mismatch: {name}")
+    mirrors=("bootstrap","github") if mirror=="auto" else (mirror,)
+    failures=[]
+    for selected in mirrors:
+        url=url_for(selected,section,name)
+        for attempt in range(2):
+            try:
+                subprocess.run(["curl","--fail","--location","--retry","5","--retry-all-errors","--continue-at","-","--output",str(out),url],check=True)
+                if out.stat().st_size==size and sha256(out)==want: return (name,f"downloaded:{selected}")
+                failures.append(f"{selected}: checksum mismatch")
+            except subprocess.CalledProcessError as e:
+                failures.append(f"{selected}: curl exit {e.returncode}")
+            out.unlink(missing_ok=True)
+    raise RuntimeError(f"download failed: {name}: {'; '.join(failures)}")
 
 def main():
     ap=argparse.ArgumentParser(description="Download and verify the DeroGold mainnet floor package")
     ap.add_argument("destination",type=pathlib.Path)
-    ap.add_argument("--mirror",choices=("bootstrap","github"),default="bootstrap")
+    ap.add_argument("--mirror",choices=("auto","bootstrap","github"),default="auto")
     ap.add_argument("--jobs",type=int,default=6)
     ns=ap.parse_args()
     if not 1<=ns.jobs<=32: ap.error("--jobs must be 1..32")
@@ -55,5 +62,5 @@ def main():
         for f in concurrent.futures.as_completed(futures):
             f.result(); done+=1
             if done%25==0 or done==len(items): print(f"verified {done}/{len(items)} chunks",flush=True)
-    print(f"PASS package={dest} chunks={len(items)} manifest_sha256={receipt[manifest_sha256]}")
+    print(f"PASS package={dest} chunks={len(items)} manifest_sha256={receipt['manifest_sha256']}")
 if __name__=="__main__": main()
