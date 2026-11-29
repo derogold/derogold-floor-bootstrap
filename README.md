@@ -41,3 +41,5 @@ The importer refuses an existing destination. Keep any existing full node databa
 ## Scope
 
 A floor node validates and stores the chain from height 2,700,001 onward. It cannot serve raw block bodies from before the floor. Wallet restoration should start at height 2,700,000 or later.
+
+If a wallet has balances received below the floor height, the owner can use a public full node to send those balances back to the same wallet, then sync the wallet from the height where that transaction was included. Alternatively, create a new wallet, send the balances to its address through a public full node, and sync the new wallet from the transaction height. A suitable public full node endpoint will be published separately.
