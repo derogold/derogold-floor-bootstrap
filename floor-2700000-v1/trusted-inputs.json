@@ -1,0 +1,10 @@
+{
+  "expected_consensus_hash": "7a0eb073c0e9af1e140b8a2240eb4b8e5564b2973a4aff839755268c62e5275f",
+  "expected_root": "84cce5cbedb29fce54a37a18402da45a0d396b8b1a198ce9dffe4f910bea5c17",
+  "identity": {
+    "anchor_hash": "088438ac255023638252a926c0ff4177a90224a90453d5764902d1f844e3394c",
+    "anchor_height": 2700000,
+    "genesis_hash": "7fb97df81221dd1366051b2d0bc7f49c66c22ac4431d879c895b06d66ef66f4c",
+    "network": "mainnet"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "derogold-floor-bootstrap-release-v1",
+  "network": "mainnet",
+  "floor_height": 2700000,
+  "anchor_hash": "088438ac255023638252a926c0ff4177a90224a90453d5764902d1f844e3394c",
+  "logical_root": "84cce5cbedb29fce54a37a18402da45a0d396b8b1a198ce9dffe4f910bea5c17",
+  "package_bytes": 61296590852,
+  "package_files": 1306,
+  "output_chunks": 679,
+  "key_image_chunks": 621,
+  "core_ref": "2718de6ac1d4e2b15355f661d83f1d866ecaaa68",
+  "bootstrap_base_url": "https://bootstrap.derogold.online/floor-2700000-v1",
+  "github_outputs_release": "floor-2700000-outputs-v1",
+  "github_key_images_release": "floor-2700000-key-images-v1"
+}

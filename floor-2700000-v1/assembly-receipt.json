@@ -1,0 +1,26 @@
+{
+  "chunk_count": 1301,
+  "counts": {
+    "consensus": 1,
+    "key-images": 620750520,
+    "outputs": 678335340
+  },
+  "logical_root": "84cce5cbedb29fce54a37a18402da45a0d396b8b1a198ce9dffe4f910bea5c17",
+  "manifest_sha256": "c1bb48aaf50255e47d79691463e1d4fe9fe65893ffdcbc75e3b41a07c904f981",
+  "source_sha256": {
+    "consensus": "7a0eb073c0e9af1e140b8a2240eb4b8e5564b2973a4aff839755268c62e5275f",
+    "key-images": "310248f30f30d8c943e105e961146a5995582a333e8033684401b6426401627d",
+    "outputs": "8263ab65ee4777a3a25b2a6d1d5cf9c7e838587c9b37596e77ad132d220947e9"
+  },
+  "status": "PASS deterministic assembly and full package verification",
+  "verification": {
+    "counts": {
+      "1": 678335340,
+      "2": 620750520,
+      "3": 1
+    },
+    "logical_root": "84cce5cbedb29fce54a37a18402da45a0d396b8b1a198ce9dffe4f910bea5c17",
+    "provenance": "requires separate raw-chain equality proof",
+    "status": "PASS private package bytes/structure/expected identity"
+  }
+}
