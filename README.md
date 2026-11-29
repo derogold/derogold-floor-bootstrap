@@ -8,7 +8,7 @@ This repository deploys a DeroGold mainnet node from the verified history floor 
 - anchor hash: `088438ac255023638252a926c0ff4177a90224a90453d5764902d1f844e3394c`
 - logical state root: `84cce5cbedb29fce54a37a18402da45a0d396b8b1a198ce9dffe4f910bea5c17`
 - compressed package: 61,296,590,852 bytes in 1,306 files
-- compatible core revision: `2718de6ac1d4e2b15355f661d83f1d866ecaaa68`
+- compatible core revision: `78a4708de8fc0feb989582942b08b009ed5424ae`
 
 The 1,300 large data chunks are mirrored in two places:
 

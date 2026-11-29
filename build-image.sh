@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-core_ref=2718de6ac1d4e2b15355f661d83f1d866ecaaa68
+core_ref=78a4708de8fc0feb989582942b08b009ed5424ae
 work=${TMPDIR:-/tmp}/derogold-core-floor-${core_ref:0:8}
 if [ ! -d "$work/.git" ]; then
   rm -rf "$work"
