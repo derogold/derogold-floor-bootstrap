@@ -15,7 +15,7 @@ The 1,300 large data chunks are mirrored in two places:
 - `https://bootstrap.derogold.online/floor-2700000-v1/`
 - GitHub Releases `floor-2700000-outputs-v1` and `floor-2700000-key-images-v1`
 
-Each chunk is independently SHA-256 verified. The importer then verifies the signed-format manifest, every chunk, global ordering, record counts, logical root and database readback before atomically activating the new data directory.
+Each chunk is independently SHA-256 verified. The importer then verifies the binary manifest, every chunk, global ordering, record counts, logical root and database readback before atomically activating the new data directory.
 
 ## Container deployment
 
